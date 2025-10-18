@@ -1,0 +1,29 @@
+<div class="note-paper lined-background position-relative rounded-3 p-4 mb-4">
+    <div class="pin"></div>
+    <div class="delete-btn" (click)="deleteItem()">
+        <i class="fa fa-xmark"></i>
+    </div>
+    <div class="note-actions">
+        <button class="text-primary"><i class="bi bi-pencil"></i></button>
+        <button class="text-danger"><i class="bi bi-trash"></i></button>
+    </div>
+    <div class="note-header pb-2 mb-2">
+        <h3 class="note-title fw-bold text-center">{{note().title}}</h3>
+    </div>
+    <div class="note-content">
+        <p>
+            {{note().content}}
+        </p>
+    </div>
+    <div class="note-footer d-flex align-items-center justify-content-between pt-3 mt-4 fs-6">
+        <small>{{note().updatedAt | date:'short':'Africa/Cairo':'en-US'}}</small>
+        <button class="btn btn-success" (click)="edit.set(true)">Edit</button>
+    </div>
+</div>
+
+@if(edit()){
+<app-edit (editSubmitted)="editObject($event)" (hide)="hide()">
+    Edit This Note
+</app-edit>
+
+}

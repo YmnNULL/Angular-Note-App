@@ -1,0 +1,84 @@
+<div class="bg">
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center ">
+        <form class="glass-form text-center rounded-4 custom-width" [formGroup]="register" (ngSubmit)="onSubmit()">
+            <h3 class="h1 mb-5 text-white">Register</h3>
+
+            <div class="form-floating mb-4">
+                <input type="text" class="form-control" id="name" placeholder="Name" formControlName="name" required>
+                <label for="name">Name</label>
+            </div>
+
+            @if (register.get("name")?.touched && register.get("name")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter Your Name
+            </div>
+            }
+
+            <div class="form-floating mb-4">
+                <input type="email" class="form-control" id="email" placeholder="Email address" formControlName="email"
+                    required>
+                <label for="email">Email address</label>
+
+            </div>
+            @if (register.get("email")?.touched && register.get("email")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter A Vaild Email
+            </div>
+            }
+
+            <div class="form-floating mb-4">
+                <input type="text" class="form-control" id="age" placeholder="Age" formControlName="age" required>
+                <label for="age">Age</label>
+            </div>
+            @if (register.get("age")?.touched && register.get("age")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter Your Age
+            </div>
+            }
+
+            <div class="form-floating mb-4">
+                <input type="phone" class="form-control" id="phone" placeholder="Phone" formControlName="phone"
+                    required>
+                <label for="phone">Phone</label>
+            </div>
+
+            @if (register.get("phone")?.touched && register.get("phone")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter A Vaild Phone Number
+            </div>
+            }
+
+            <div class="form-floating mb-4">
+                <input type="password" class="form-control" id="password" placeholder="Password"
+                    formControlName="password" required>
+                <label for="password">Password</label>
+            </div>
+
+            @if (register.get("password")?.touched && register.get("password")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter A Vaild Password
+            </div>
+            }
+
+            <button type="submit" class="btn btn-primary w-50 mt-4 border-0"
+                [disabled]="!register.valid">Register</button>
+
+        </form>
+    </div>
+</div>
+
+@if (error()){
+<div class="bg-black w-100 h-100 fixed-top">
+    <div class="container h-100 w-100">
+        <div class="d-flex align-items-center justify-content-center w-100 h-100">
+            <div class="glass-form p-5 d-flex flex-column gap-3 align-items-center justify-content-center">
+                <div class="rounded-circle border border-danger border-3 p-3 text-danger">
+                    <i class="fa fa-xmark display-3"></i>
+                </div>
+                <span class="fs-5">{{error()?.msg}}</span>
+                <button (click)="ok()" class="btn btn-danger px-5 mt-2">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+}

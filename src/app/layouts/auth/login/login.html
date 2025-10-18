@@ -1,0 +1,50 @@
+<div class="bg">
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center">
+        <form class="glass-form text-center rounded-4 custom-width" [formGroup]="login" (ngSubmit)="onSubmit()">
+            <h3 class="h1 mb-5 text-white">Sign In</h3>
+
+            <div class="form-floating mb-4">
+                <input type="email" class="form-control" id="email" placeholder="Email address" formControlName="email"
+                    required>
+                <label for="email">Email address</label>
+
+            </div>
+            @if (login.get("email")?.touched && login.get("email")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter A Vaild Email
+            </div>
+            }
+
+            <div class="form-floating mb-4">
+                <input type="password" class="form-control" id="password" placeholder="Password"
+                    formControlName="password" required>
+                <label for="password">Password</label>
+            </div>
+
+            @if (login.get("password")?.touched && login.get("password")?.errors) {
+            <div class="alert alert-danger bg-danger text-white border-0" role="alert">
+                Please Enter A Vaild Password
+            </div>
+            }
+
+            <button type="submit" class="btn btn-primary w-50 mt-4 border-0" [disabled]="!login.valid">Login</button>
+
+        </form>
+    </div>
+</div>
+
+@if (error()) {
+<div class="bg-black w-100 h-100 fixed-top">
+    <div class="container h-100 w-100">
+        <div class="d-flex align-items-center justify-content-center w-100 h-100">
+            <div class="glass-form p-5 d-flex flex-column gap-3 align-items-center justify-content-center">
+                <div class="rounded-circle border border-danger border-3 p-3 text-danger">
+                    <i class="fa fa-xmark display-3"></i>
+                </div>
+                <span class="fs-5">{{error()?.msg}}</span>
+                <button (click)="ok()" class="btn btn-danger px-5 mt-2">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+}

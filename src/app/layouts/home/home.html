@@ -1,0 +1,42 @@
+<div class="bg-body-secondary min-vh-100">
+    <div class="container py-5">
+        <h1 class="text-center display-2 text-success fw-bolder mb-5">Note APP</h1>
+
+
+        <div class="text-center mb-5 d-flex justify-content-between align-items-center">
+            <p class="fs-5 fw-semibold text-light bg-dark px-3 py-2 rounded shadow-sm d-inline-block">
+                <i class="fa-solid fa-note-sticky text-danger me-2"></i>
+                {{ notes().length}} Notes Found
+            </p>
+
+            <button class="btn btn-warning btn-lg" (click)="showNote()">
+                <i class="fa-solid fa-circle-plus text-success"></i> Add New Note
+            </button>
+        </div>
+
+        <div class="row">
+
+            @if(!empty()){
+            @for (item of notes(); track $index) {
+            <div class="col-md-6 col-lg-4 mb-4 h-100">
+                <app-card [note]="toSignal(item)" (id)="deleteItem($event)" (editEmitter)="editNote($event)" />
+            </div>
+            }
+            }@else{
+            <div class="align-items-center justify-content-center d-flex h-100 w-100 py-5 my-5">
+                <h1 class="display-3 fw-bolder">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Sorry Not Notes Found.
+                </h1>
+            </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+@if(addNoteBtn()){
+<app-edit (hide)="hideNote()" (editSubmitted)="addNote($event)">
+    Add New Note
+</app-edit>
+}

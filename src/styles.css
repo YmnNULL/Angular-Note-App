@@ -1,1 +1,62 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.form-floating .form-control {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+}
+
+.form-floating label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.form-floating .form-control:focus {
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.form-floating>.form-control::placeholder {
+    color: transparent;
+}
+
+.form-floating>label::after {
+    background: transparent;
+}
+
+.btn-primary {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.custom-width {
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .custom-width {
+        width: 75%;
+    }
+}

@@ -1,0 +1,119 @@
+.note-paper {
+    background: linear-gradient(to bottom, #fef9e7 0%, #fef9e7 95%, #f9e79f 100%);
+    border: 1px solid #f7dc6f;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 250px;
+}
+
+.note-paper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.note-header {
+    border-bottom: 1px dashed #f1c40f;
+}
+
+.note-title {
+    color: #8e6e0d;
+}
+
+.note-content {
+    color: #5d4e0a;
+    line-height: 1.6;
+    min-height: 120px;
+}
+
+.note-footer {
+    border-top: 1px dashed #f1c40f;
+    color: #a1882b;
+}
+
+.note-actions {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.note-paper:hover .note-actions {
+    opacity: 1;
+}
+
+.note-actions button {
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    transition: background 0.2s ease;
+}
+
+.note-actions button:hover {
+    background: white;
+}
+
+.lined-background {
+    background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.05) 5%);
+    background-size: 100% 24px;
+}
+
+.pin {
+    width: 20px;
+    height: 20px;
+    background: #c0392b;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pin::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 10px solid #922b21;
+    bottom: -8px;
+    left: 5px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 0, 0, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.note-paper:hover .delete-btn {
+    opacity: 1;
+    background: rgba(255, 0, 0, 1);
+}
+
+.delete-btn:hover {
+    background: rgba(255, 0, 0, 1);
+    cursor: pointer;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

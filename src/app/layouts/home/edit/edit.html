@@ -1,0 +1,74 @@
+<div class="container-fluid vh-100 bg-dark d-flex align-items-center justify-content-center p-3 fixed-top">
+    <div class="card bg-dark border-0 shadow-lg" style="max-width: 500px; width: 100%;">
+        <div class="card-header bg-gradient border-0 py-3 position-relative">
+            <h2 class="text-center text-white mb-0 fw-bold">
+                <ng-content />
+            </h2>
+            <button class="btn position-absolute top-50 end-0 translate-middle-y fs-4 me-2" (click)="hideEdit()">
+                <i class="fas fa-xmark text-white-50"></i>
+            </button>
+        </div>
+        <div class="card-body bg-dark p-4">
+            <form [formGroup]="edit" (ngSubmit)="emit()">
+                <div class="mb-4">
+                    <label for="title" class="form-label text-white fw-semibold">Title</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-dark text-white border-secondary py-2" id="title"
+                            placeholder="Enter your title" formControlName="title">
+                        <span class="input-group-text bg-dark border-secondary">
+                            <i class="fas fa-heading text-white-50"></i>
+                        </span>
+                    </div>
+                </div>
+
+                @if (edit.get("title")?.touched && edit.get("title")?.errors) {
+                <div class="alert alert-danger bg-danger" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                    @if (edit.get("title")?.errors?.['required']) {
+                    Title is required.
+                    }
+                    @else if (edit.get("title")?.errors?.['minlength']) {
+                    Title must be at least 3 characters long.
+                    }
+                    @else if (edit.get("title")?.errors?.['maxlength']) {
+                    Title must not exceed 30 characters.
+                    }
+                    @else if (edit.get("title")?.errors?.['pattern']) {
+                    Only letters, numbers, and spaces are allowed.
+                    }
+                </div>
+                }
+
+
+                <div class="mb-4">
+                    <label for="subject" class="form-label text-white fw-semibold">Subject</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-dark text-white border-secondary py-2" id="subject"
+                            placeholder="Enter your subject" formControlName="content">
+                        <span class="input-group-text bg-dark border-secondary">
+                            <i class="fas fa-file-alt text-white-50"></i>
+                        </span>
+                    </div>
+                </div>
+
+                @if (edit.get("content")?.touched && edit.get("content")?.errors) {
+                <div class="alert alert-danger bg-danger" role="alert">
+                    @if (edit.get("content")?.errors?.['required']) {
+                    Content is required.
+                    }
+                    @else if (edit.get("content")?.errors?.['minlength']) {
+                    Content must be at least 3 characters long.
+                    }
+                    @else if (edit.get("content")?.errors?.['maxlength']) {
+                    Content must not exceed 200 characters.
+                    }
+                </div>
+                }
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold fs-5 mt-3">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Form
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
